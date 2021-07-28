@@ -878,7 +878,14 @@ func (client *client) tryRefreshMetadata(topics []string, attemptsRemaining int,
 			req.Version = 1
 		}
 		response, err := broker.GetMetadata(req)
-		Logger.Printf("%+v", response)
+		Logger.Printf("meta data resp: %+v", response)
+		Logger.Printf("cluster id: %s", *response.ClusterID)
+		for i, bro := range response.Brokers {
+			Logger.Printf("broker %d: %+v", i, bro)
+		}
+		for i, topic := range response.Topics {
+			Logger.Printf("topic %d: %+v", i, topic.Partitions)
+		}
 		switch err.(type) {
 		case nil:
 			allKnownMetaData := len(topics) == 0
