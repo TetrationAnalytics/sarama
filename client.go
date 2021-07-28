@@ -574,7 +574,7 @@ func (client *client) RefreshCoordinator(consumerGroup string) error {
 	if err != nil {
 		return err
 	}
-	Logger.Println(response)
+	Logger.Printf("%+v", response)
 
 	client.lock.Lock()
 	defer client.lock.Unlock()
@@ -878,7 +878,7 @@ func (client *client) tryRefreshMetadata(topics []string, attemptsRemaining int,
 			req.Version = 1
 		}
 		response, err := broker.GetMetadata(req)
-		Logger.Println(response)
+		Logger.Printf("%+v", response)
 		switch err.(type) {
 		case nil:
 			allKnownMetaData := len(topics) == 0
